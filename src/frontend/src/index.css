@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.09 0.01 245;
+    --foreground: 0.93 0.01 245;
+    --card: 0.13 0.02 245;
+    --card-foreground: 0.93 0.01 245;
+    --popover: 0.13 0.02 245;
+    --popover-foreground: 0.93 0.01 245;
+    --primary: 0.82 0.14 200;
+    --primary-foreground: 0.09 0.01 245;
+    --secondary: 0.2 0.02 245;
+    --secondary-foreground: 0.93 0.01 245;
+    --muted: 0.15 0.015 245;
+    --muted-foreground: 0.67 0.02 245;
+    --accent: 0.82 0.14 200;
+    --accent-foreground: 0.09 0.01 245;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.2 0.02 245;
+    --input: 0.15 0.015 245;
+    --ring: 0.82 0.14 200;
+    --chart-1: 0.82 0.14 200;
+    --chart-2: 0.5 0.22 280;
+    --chart-3: 0.696 0.17 162.48;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.1 0.015 245;
+    --sidebar-foreground: 0.93 0.01 245;
+    --sidebar-primary: 0.82 0.14 200;
+    --sidebar-primary-foreground: 0.09 0.01 245;
+    --sidebar-accent: 0.15 0.015 245;
+    --sidebar-accent-foreground: 0.93 0.01 245;
+    --sidebar-border: 0.2 0.02 245;
+    --sidebar-ring: 0.82 0.14 200;
+    --cyan-accent: 0.82 0.14 200;
+    --purple-accent: 0.5 0.22 280;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.2 0.02 245) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(0.2 0.02 245);
+    border-radius: 2px;
+  }
+}
+
+@media print {
+  aside,
+  [data-ocid="topbar"],
+  header nav,
+  .topbar {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  #certificate-card {
+    border: 3px solid #d4a017 !important;
+    background: white !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #certificate-card * {
+    color: #1a1a1a !important;
+    background: transparent !important;
+  }
+
+  #certificate-card h2 {
+    color: #b8860b !important;
+  }
+
+  button,
+  footer {
+    display: none !important;
+  }
+}
